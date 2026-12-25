@@ -30,14 +30,3 @@ jobs:
             echo "No hay settings.gradle ni un zip. Archivos del repositorio:"
             find . -type f -not -path './.git/*'
             exit 1
-          fi
-          echo "PROYECTO=$(dirname "$archivo")" >> "$GITHUB_ENV"
-
-      - name: Compilar
-        run: gradle -p "$PROYECTO" build --stacktrace
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: miskin-jar
-          path: '**/build/libs/*.jar'
-          if-no-files-found: error

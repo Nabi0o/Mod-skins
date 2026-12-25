@@ -19,14 +19,14 @@ jobs:
         with:
           gradle-version: '8.3'
 
-      - name: Buscar el proyecto
-        run: |
-          if [ -z "$(find . -name settings.gradle -print -quit)" ]; then
-            zip=$(find . -name '*.zip' | sort -V | tail -n 1)
-            if [ -n "$zip" ]; then unzip -o "$zip" -d proyecto; fi
-          fi
-          archivo=$(find . -name settings.gradle -print -quit)
-          if [ -z "$archivo" ]; then
-            echo "No hay settings.gradle ni un zip. Archivos del repositorio:"
-            find . -type f -not -path './.git/*'
-            exit 1
+      - name: Descomprimir
+        run: unzip -o miskin-2.1-quilt-1.19.2.zip -d proyecto
+
+      - name: Compilar
+        run: gradle -p proyecto build --stacktrace -Dorg.gradle.jvmargs=-Xmx3G
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: miskin-jar
+          path: proyecto/build/libs/*.jar
+          if-no-files-found: error
